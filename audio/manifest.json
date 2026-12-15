@@ -1,0 +1,541 @@
+{
+ "version": 1,
+ "bpm": 54,
+ "beatsPerBar": 3,
+ "barSeconds": 3.3333333333,
+ "sampleRate": 44100,
+ "key": "D minor",
+ "stems": [
+  {
+   "id": "F1.str.a",
+   "file": "F1.str.a.m4a",
+   "cell": "F1",
+   "role": "str",
+   "channels": 2,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "F1.str.b",
+   "file": "F1.str.b.m4a",
+   "cell": "F1",
+   "role": "str",
+   "channels": 2,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "F1.plk.a",
+   "file": "F1.plk.a.m4a",
+   "cell": "F1",
+   "role": "plk",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "F1.plk.b",
+   "file": "F1.plk.b.m4a",
+   "cell": "F1",
+   "role": "plk",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "F1.solo.a",
+   "file": "F1.solo.a.m4a",
+   "cell": "F1",
+   "role": "solo",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "F1.solo.b",
+   "file": "F1.solo.b.m4a",
+   "cell": "F1",
+   "role": "solo",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "F2.str.a",
+   "file": "F2.str.a.m4a",
+   "cell": "F2",
+   "role": "str",
+   "channels": 2,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "F2.str.b",
+   "file": "F2.str.b.m4a",
+   "cell": "F2",
+   "role": "str",
+   "channels": 2,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "F2.plk.a",
+   "file": "F2.plk.a.m4a",
+   "cell": "F2",
+   "role": "plk",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "F2.plk.b",
+   "file": "F2.plk.b.m4a",
+   "cell": "F2",
+   "role": "plk",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "F2.solo.a",
+   "file": "F2.solo.a.m4a",
+   "cell": "F2",
+   "role": "solo",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "F2.solo.b",
+   "file": "F2.solo.b.m4a",
+   "cell": "F2",
+   "role": "solo",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "F4.str.a",
+   "file": "F4.str.a.m4a",
+   "cell": "F4",
+   "role": "str",
+   "channels": 2,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "F4.str.b",
+   "file": "F4.str.b.m4a",
+   "cell": "F4",
+   "role": "str",
+   "channels": 2,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "F4.plk.a",
+   "file": "F4.plk.a.m4a",
+   "cell": "F4",
+   "role": "plk",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "F4.plk.b",
+   "file": "F4.plk.b.m4a",
+   "cell": "F4",
+   "role": "plk",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "F4.solo.a",
+   "file": "F4.solo.a.m4a",
+   "cell": "F4",
+   "role": "solo",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "F4.solo.b",
+   "file": "F4.solo.b.m4a",
+   "cell": "F4",
+   "role": "solo",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "S1.str.a",
+   "file": "S1.str.a.m4a",
+   "cell": "S1",
+   "role": "str",
+   "channels": 2,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "S1.str.b",
+   "file": "S1.str.b.m4a",
+   "cell": "S1",
+   "role": "str",
+   "channels": 2,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "S1.plk.a",
+   "file": "S1.plk.a.m4a",
+   "cell": "S1",
+   "role": "plk",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "S1.plk.b",
+   "file": "S1.plk.b.m4a",
+   "cell": "S1",
+   "role": "plk",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "S1.solo.a",
+   "file": "S1.solo.a.m4a",
+   "cell": "S1",
+   "role": "solo",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "S1.solo.b",
+   "file": "S1.solo.b.m4a",
+   "cell": "S1",
+   "role": "solo",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "S2.str.a",
+   "file": "S2.str.a.m4a",
+   "cell": "S2",
+   "role": "str",
+   "channels": 2,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "S2.str.b",
+   "file": "S2.str.b.m4a",
+   "cell": "S2",
+   "role": "str",
+   "channels": 2,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "S2.plk.a",
+   "file": "S2.plk.a.m4a",
+   "cell": "S2",
+   "role": "plk",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "S2.plk.b",
+   "file": "S2.plk.b.m4a",
+   "cell": "S2",
+   "role": "plk",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "S2.solo.a",
+   "file": "S2.solo.a.m4a",
+   "cell": "S2",
+   "role": "solo",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "S2.solo.b",
+   "file": "S2.solo.b.m4a",
+   "cell": "S2",
+   "role": "solo",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "P1.str.a",
+   "file": "P1.str.a.m4a",
+   "cell": "P1",
+   "role": "str",
+   "channels": 2,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "P1.str.b",
+   "file": "P1.str.b.m4a",
+   "cell": "P1",
+   "role": "str",
+   "channels": 2,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "P1.plk.a",
+   "file": "P1.plk.a.m4a",
+   "cell": "P1",
+   "role": "plk",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "P1.plk.b",
+   "file": "P1.plk.b.m4a",
+   "cell": "P1",
+   "role": "plk",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "P1.solo.a",
+   "file": "P1.solo.a.m4a",
+   "cell": "P1",
+   "role": "solo",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "P1.solo.b",
+   "file": "P1.solo.b.m4a",
+   "cell": "P1",
+   "role": "solo",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "L1.str.a",
+   "file": "L1.str.a.m4a",
+   "cell": "L1",
+   "role": "str",
+   "channels": 2,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "L1.str.b",
+   "file": "L1.str.b.m4a",
+   "cell": "L1",
+   "role": "str",
+   "channels": 2,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "L1.plk.a",
+   "file": "L1.plk.a.m4a",
+   "cell": "L1",
+   "role": "plk",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "L1.plk.b",
+   "file": "L1.plk.b.m4a",
+   "cell": "L1",
+   "role": "plk",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "L1.solo.a",
+   "file": "L1.solo.a.m4a",
+   "cell": "L1",
+   "role": "solo",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "L1.solo.b",
+   "file": "L1.solo.b.m4a",
+   "cell": "L1",
+   "role": "solo",
+   "channels": 1,
+   "seconds": 18.5,
+   "bars": 4,
+   "gainDb": 0
+  },
+  {
+   "id": "bed.dark",
+   "file": "bed.dark.m4a",
+   "cell": null,
+   "role": "bed",
+   "channels": 2,
+   "seconds": 29.5,
+   "bars": 0,
+   "gainDb": 0,
+   "loopStart": 0.14324263,
+   "loopSeconds": 29
+  },
+  {
+   "id": "bed.airy",
+   "file": "bed.airy.m4a",
+   "cell": null,
+   "role": "bed",
+   "channels": 2,
+   "seconds": 31.5,
+   "bars": 0,
+   "gainDb": 0,
+   "loopStart": 0.181836735,
+   "loopSeconds": 31
+  },
+  {
+   "id": "bed.trem",
+   "file": "bed.trem.m4a",
+   "cell": null,
+   "role": "bed",
+   "channels": 2,
+   "seconds": 37.5,
+   "bars": 0,
+   "gainDb": 0,
+   "loopStart": 0.123922902,
+   "loopSeconds": 37
+  }
+ ],
+ "cells": {
+  "F1": {
+   "starts": "Dm",
+   "ends": "C",
+   "next": [
+    "F2",
+    "F4",
+    "L1"
+   ]
+  },
+  "F2": {
+   "starts": "F",
+   "ends": "A",
+   "next": [
+    "F1",
+    "S1",
+    "P1"
+   ]
+  },
+  "F4": {
+   "starts": "F",
+   "ends": "Dm",
+   "next": [
+    "F1",
+    "S1",
+    "P1",
+    "L1"
+   ]
+  },
+  "S1": {
+   "starts": "Dm",
+   "ends": "F",
+   "next": [
+    "S2",
+    "L1",
+    "F2",
+    "F4"
+   ]
+  },
+  "S2": {
+   "starts": "Bb",
+   "ends": "Dm",
+   "next": [
+    "F1",
+    "S1",
+    "P1",
+    "L1"
+   ]
+  },
+  "P1": {
+   "starts": "Dm",
+   "ends": "Dm",
+   "next": [
+    "F1",
+    "S1",
+    "L1"
+   ]
+  },
+  "L1": {
+   "starts": "F",
+   "ends": "F",
+   "next": [
+    "F2",
+    "F4",
+    "S2",
+    "P1"
+   ]
+  }
+ },
+ "restAfter": [
+  "F4",
+  "S2",
+  "P1",
+  "L1"
+ ]
+}
