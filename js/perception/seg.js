@@ -3,6 +3,7 @@
 import { SEG, CAT_NAMES, asset, bus, cropOf } from '../contract.js';
 import { buildGeom, labelsOf } from './geom.js';
 import { heurCat } from './heur.js';
+import { cellStats, skyFix } from './skyfix.js';
 
 const KEY = 'vg2.seg';
 const TRY_WINDOW_MS = 10 * 60e3;
@@ -120,7 +121,8 @@ export function createSeg(opts = {}) {
       const job = inflight;
       if (!job || job.id !== m.id) return;
       unwatch(); inflight = null; failures = 0; lastMs = m.ms; inferences++;
-      const f = frame(new Uint8Array(m.cat), job.stamp, 'model', m.ms);
+      const cat = new Uint8Array(m.cat); skyFix(cat, job.cells);
+      const f = frame(cat, job.stamp, 'model', m.ms);
       if (job.gen === gen) publish(f);                   // otherwise the source changed meanwhile
       if (job.done) job.done(f);
       pump();
@@ -165,7 +167,7 @@ export function createSeg(opts = {}) {
     const t0 = performance.now(), px = grab(source, fi, SEG.IN);
     if (!px) return null;
     grabMs = performance.now() - t0;
-    return { id: ++nextId, stamp: stampOf(fi), gen, rgba: px.buffer, done: null };
+    return { id: ++nextId, stamp: stampOf(fi), gen, rgba: px.buffer, cells: cellStats(px, SEG.IN), done: null };
   }
   function send(job) {
     inflight = job; lastStart = performance.now();

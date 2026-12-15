@@ -44,3 +44,8 @@ hrúbku `wid`. Použije sa ako `DEFAULT_STYLE` alebo za behu cez `engine.setStyl
 - mediabunny: MPL-2.0, nezmenený súbor, text v `web/vendor/mediabunny/LICENSE`
 - Písmo Yeseva One: SIL Open Font License 1.1
 - Kód, scéna na úvod a hudba sú vlastné
+
+## Dve verzie
+
+- Verzia 2: https://filipkrupa.github.io/hviezdna-noc/
+- Verzia 1: https://filipkrupa.github.io/hviezdna-noc/v1/ (zdroj v priečinku `v1/`)

@@ -87,6 +87,7 @@ vec2 ou=max(max(-su,su-1.),0.)*view;float in_=1.-smoothstep(.12,.3,max(ou.x,ou.y
 vec4 ge=texture(Ge,vec2(su.x,1.-su.y));
 float y0=dot(rgb,LU),mx=max(rgb.r,max(rgb.g,rgb.b)),mn=min(rgb.r,min(rgb.g,rgb.b)),sat=(mx-mn)/(mx+.05);
 float cl=max(1.-smoothstep(.14,.34,sat),smoothstep(-.02,.10,rgb.r-rgb.b))*smoothstep(.16,.32,y0);
+vec2 ws=uv*view-pan;cl*=1.-.9*smoothstep(.88,.97,y0)*smoothstep(-.15,.45,sin(ws.x*3.7+1.9*sin(ws.y*3.1))*sin(ws.y*6.1+1.3*sin(ws.x*2.3)+.8)); // blown-out sky: open blue between the clouds
 a.g=a.r*cl;a.r-=a.g;
 float s1=YB(uv,l1),s2=YB(uv,l2),B=b.b,bb=smoothstep(.5,.8,B);
 float dark=smoothstep(.05,.15,s2-s1),lit=smoothstep(.10,.24,s1-s2)*(1.-smoothstep(.2,.45,s2));
@@ -98,7 +99,7 @@ a/=s;b/=s;d/=s;ot/=s;
 if(synth>.01&&b.a>.2){ // daylight scene painted as night: light compact openings only: wall on (nearly) all sides, no direction in which the dark runs on
 float v[24],yc=Y(uv,l1),hi=yc+.12,both=0.,wall=0.;vec2 bx=vec2(up.y,-up.x);
 for(int i=0;i<24;i++){float a=float(i)*.2618;vec2 e=(cos(a)*up*1.25+sin(a)*bx)*.06/view,q0=su+e;v[i]=Y(uv+e,l1);hi=max(hi,v[i]);wall+=smoothstep(.45,.7,texture(G1,vec2(q0.x,1.-q0.y)).b);}
-for(int i=0;i<12;i++){float m0=(hi-yc)*.28;both=max(both,(1.-smoothstep(m0,m0*2.2,v[i]-yc))*(1.-smoothstep(m0,m0*2.2,v[i+12]-yc)));}
+for(int i=0;i<12;i++){float m0=max((hi-yc)*.28,1e-3);both=max(both,(1.-smoothstep(m0,m0*2.2,v[i]-yc))*(1.-smoothstep(m0,m0*2.2,v[i+12]-yc)));}
 vec2 w=uv*view-pan;float n=.5+.5*sin(w.x*31.+3.*sin(w.y*19.))*sin(w.y*23.+w.x*7.);
 lit=max(lit,dark*smoothstep(17.,22.,wall)*(1.-smoothstep(.15,.5,both))*smoothstep(.12,.3,n)*synth);}
 vec2 q=uv-shift;float k=(q==clamp(q,0.,1.))?keep:0.;
@@ -108,9 +109,11 @@ o0=mix(a,texture(H0,q),k);o1=mix(b,texture(H1,q),k);o2=mix(d,texture(H2,q),k);o3
 flow: CATS + `uniform sampler2D T,W,C;uniform vec2 view,pan,up;uniform float swirl,time,night,move,has,cl;uniform vec4 V[4];uniform vec4 St[16];uniform int nS;
 in vec2 uv;layout(location=0)out vec4 o;layout(location=1)out vec4 m;
 vec2 unit(vec2 v){return v/(length(v)+1e-5);}
+// atan(0,0) is undefined in GLSL: Apple GPUs return NaN (black squares in a blown-out, perfectly flat sky)
+float ang(vec2 v){return abs(v.x)+abs(v.y)<1e-5?0.:atan(v.y,v.x);}
 vec2 al(vec2 a,vec2 b){return dot(a,b)<0.?-a:a;}
 void main(){vec2 p=uv*view,w=p-pan;vec4 t=texture(T,uv);vec2 v=t.xy*2.-1.;float g=t.z;
-float an=.5*atan(v.y,v.x)+1.5707963;vec2 e=vec2(cos(an),sin(an));
+float an=.5*ang(v)+1.5707963;vec2 e=vec2(cos(an),sin(an));
 float mk;vec4 x;int k=catAt(uv,mk,x);int mode=int(cA[k].x+.5);vec2 s01=texture(S0,uv).rg;float sky=s01.r+s01.g;
 if(has<.5){ // no masks: v1's guess, calm cool areas in the upper part are sky
 vec3 col=texture(C,uv).rgb;float warm=clamp((col.r-col.b)*3.2-.45,0.,1.),grn=clamp((col.g-max(col.r,col.b))*7.,0.,1.);
@@ -124,12 +127,12 @@ float wy=(.34*sin(w.x*3.1+sin(w.y*2.3)*1.2)+.2*sin(w.x*6.3-w.y*3.))*wa;
 vec2 f=normalize(vec2(1.,wy));float ph=w.y*34.-3.4*sin(w.x*3.1+1.)-2.*sin(w.y*5.+w.x*2.),band=sin(ph);
 for(int i=0;i<4;i++){if(V[i].w==0.)continue;vec2 d=p-V[i].xy;float r=length(d)+1e-4,R=V[i].z,kk=exp(-pow(r/R,3.))*abs(V[i].w);
 vec2 tn=vec2(-d.y,d.x)/r*sign(V[i].w);tn=normalize(tn-d/r*.22);f=mix(f,tn,clamp(kk*1.7,0.,1.));
-band=mix(band,sin(r/R*17.+sign(V[i].w)*atan(d.y,d.x)*2.),clamp(kk*1.5,0.,1.));}
+band=mix(band,sin(r/R*17.+sign(V[i].w)*ang(d)*2.),clamp(kk*1.5,0.,1.));}
 float glow=0.,ring=0.,moon=0.;
 for(int i=0;i<16;i++){if(i>=nS)break;vec2 d=p-St[i].xy;float r=length(d)+1e-4,R=abs(St[i].z),kk=St[i].w,q=r/R;if(q>1.5)continue;
 float h=pow(clamp(1.-q,0.,1.),.85)*kk;f=mix(f,vec2(-d.y,d.x)/r,clamp((1.-smoothstep(.75,1.35,q))*kk*1.6,0.,1.));
 h*=i<cl_?1.:smoothstep(.2,.7,sky);
-if(St[i].z<0.)h*=.6;if(h>glow){glow=h;ring=.5+.5*cos(q*25.+atan(d.y,d.x));}
+if(St[i].z<0.)h*=.6;if(h>glow){glow=h;ring=.5+.5*cos(q*25.+ang(d));}
 if(St[i].z<0.){float c=step(q,.42)*step(.36,length(d+vec2(.17,-.06)*R)/R);moon=max(moon,c*kk*step(.5,sky));}}
 f=unit(f);
 if(night>.05&&has>.5){float lw=x.r*1.2;for(int i=0;i<10;i++){float a=float(i)*2.4,r=.012+.0055*float(i);lw+=texture(X,uv+vec2(cos(a),sin(a))*r/view).r*(1.-r*9.);}
@@ -194,7 +197,7 @@ void main(){float m;vec4 x;int k=catAt(uv,m,x);vec3 c=CL[k]/255.;if(mode==2)c=ve
 const VSTROKE = H + LUM + `layout(location=0)in vec2 Q;layout(location=1)in vec4 R;
 ` + CATS + GRADE + `uniform sampler2D C,M,F;uniform vec2 view,pan,size;uniform float time,move,lodb,outline;uniform int layer;
 out vec2 q;flat out vec3 col,col2;flat out vec4 k;flat out ivec2 kt;
-vec2 fl(vec2 p){vec2 v=textureLod(F,p/view,0.).xy*2.-1.;return v/(length(v)+1e-4);}
+vec2 fl(vec2 p){vec2 v=textureLod(F,p/view,0.).xy*2.-1.;float l=length(v);return l<1e-3?vec2(1,0):v/l;}
 void main(){q=Q;vec2 D=view+2.*size.x,rr=R.xy,p,u;vec2 r=R.zw,r2=fract(r*vec2(57.31,91.77)+r.yx*13.7);
 float t=fract(time*(.1+.08*r2.x)+r.x),env=1.,keep=0.,mk;vec4 x,f,m;int c=12;
 for(int it=0;it<3;it++){ // fine layers: strokes that landed on a calm area look for a second and third place
