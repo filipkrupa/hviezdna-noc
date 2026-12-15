@@ -37,6 +37,21 @@ async function connectTap(context, node, onBlock) {
   return { async stop() { try { await stop(); } finally { try { node.disconnect(tap); } catch (e) { /* already gone */ } tap.disconnect(); mute.disconnect(); } } };
 }
 
+const AAC_RATES = [96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000];
+/**
+ * AudioSpecificConfig for the MP4. The spec wants exactly that in decoderConfig.description, but Safari (iOS 26) returns its whole
+ * ES descriptor (03 80 80 80 22 ..). Written as is, every player reads "object type 0, 22050 Hz" and refuses the sound track.
+ * We always encode AAC-LC, so anything that does not start like AAC-LC at our rate is replaced by the two bytes that do.
+ */
+export function aacConfig(desc, rate, channels) {
+  const i = AAC_RATES.indexOf(rate), asc = new Uint8Array([2 << 3 | i >> 1, (i & 1) << 7 | channels << 3]);
+  if (desc) {
+    const d = desc instanceof ArrayBuffer ? new Uint8Array(desc) : new Uint8Array(desc.buffer, desc.byteOffset, desc.byteLength);
+    if (d.length >= 2 && d.length <= 16 && d[0] === asc[0] && (d[1] & 0xf8) === asc[1]) return d.slice();
+  }
+  return i < 0 ? null : asc;
+}
+
 /** Collects the music as interleaved s16 blocks (always) and as AAC packets (when the browser can). */
 async function createAudio({ context, node }) {
   const rate = context.sampleRate, pcm = [], aac = [];
@@ -45,8 +60,8 @@ async function createAudio({ context, node }) {
 
   const cfg = { codec: VIDEO.AUDIO_CODEC, sampleRate: rate, numberOfChannels: 2, bitrate: VIDEO.AUDIO_BPS };
   try {
-    if (self.AudioEncoder && (await AudioEncoder.isConfigSupported(cfg)).supported) {
-      enc = new AudioEncoder({ output: (chunk, meta) => { aac.push(chunk); if (!encMeta && meta && meta.decoderConfig) encMeta = meta; }, error: e => { encErr = e; } });
+    if (self.AudioEncoder && aacConfig(null, rate, 2) && (await AudioEncoder.isConfigSupported(cfg)).supported) {
+      enc = new AudioEncoder({ output: (chunk, meta) => { aac.push(chunk); if (!encMeta && meta && meta.decoderConfig) encMeta = { decoderConfig: { codec: VIDEO.AUDIO_CODEC, sampleRate: rate, numberOfChannels: 2, description: aacConfig(meta.decoderConfig.description, rate, 2) } }; }, error: e => { encErr = e; } });
       enc.configure(cfg);
     }
   } catch (e) { enc = null; console.info('rec: no AAC encoder:', e && e.message); }
@@ -119,8 +134,11 @@ async function videoConfig(width, height, tier) {
   // Level 4.0 ends at 8192 macroblocks, which 982x2126 exceeds by a hair: then the 5.0 entries go first.
   const big = Math.ceil(width / 16) * Math.ceil(height / 16) > 8192, level = c => parseInt(c.slice(-2), 16);
   const codecs = big ? [...VIDEO.CODECS].sort((a, b) => level(b) - level(a)) : VIDEO.CODECS;
-  const base = { width, height, bitrate: Math.min(TIERS[tier].videoBps, width * height * 8), framerate: VIDEO.FPS, avc: { format: 'avc' } };
-  for (const mode of [{ latencyMode: 'quality', bitrateMode: 'variable' }, { latencyMode: 'realtime', bitrateMode: 'variable' }, { latencyMode: 'realtime' }]) {
+  const base = { width, height, bitrate: Math.min(TIERS[tier].videoBps, width * height * 11), framerate: VIDEO.FPS, avc: { format: 'avc' } };
+  // On the lower tiers the phone is already busy: the realtime encoder kept 30 fps there (v1), the quality one did not.
+  const modes = [{ latencyMode: 'quality', bitrateMode: 'variable' }, { latencyMode: 'realtime', bitrateMode: 'variable' }, { latencyMode: 'realtime' }];
+  if (tier <= 1) modes.push(modes.shift());
+  for (const mode of modes) {
     for (const codec of codecs) {
       const c = { codec, ...base, ...mode };
       try { if ((await VideoEncoder.isConfigSupported(c)).supported) return c; } catch (e) { /* next */ }

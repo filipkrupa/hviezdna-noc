@@ -36,12 +36,15 @@ if(cue==1){q=w*(1.-.8*g);if(k==3||k==2)q=smoothstep(.0,.14,(s.r-s.g)*is);}
 if(cue==2)q=g;
 if(cue==0){q=smoothstep(.5,.9,1.-x.g);}
 if(cue==3){q=smoothstep(.5,.85,l)*(1.-.7*w);if(k==6)q=max(q,1.-smoothstep(-.06,.05,(s.r-s.b)*is));}
-q*=1.-(k<2?.1:.6)*night;
+q*=1.-(k<2?.72:.6)*night;
 if(k==7){q=x.r*night;L=mix(L,.42+.55*L+j*.2,q);}
 if(k==9)L=mix(L,sqrt(max(L,0.)),.5);
 vec3 c=mix(ramp(k,L),ramp(13+k,L),q);
 float sat=(mx-mn)/(mx+.05);
 c=mix(c,pigment(s,L),cA[k].w*smoothstep(.06,.3,sat)*(1.-.8*night));
+// walls and pavements lit by street lamps glow ochre against the blue night (Cafe Terrace at Night)
+if(!sky&&k!=7&&night>.01){float lamp=night*w*(k==2||k==3?.45:k==9||k==10?.7:.88)*(r.y>.80&&r.y<.90?.25:1.);
+float t=clamp(l*1.02+j*.2+(l-lm)*.35+.02,0.,1.)*4.;vec3 o=mix(vec3(.10,.08,.17),vec3(.38,.21,.17),clamp(t,0.,1.));o=mix(o,vec3(.74,.46,.18),clamp(t-1.,0.,1.));o=mix(o,vec3(.94,.74,.28),clamp(t-2.,0.,1.));o=mix(o,vec3(.99,.94,.72),clamp(t-3.,0.,1.));c=mix(c,o,lamp);}
 if(sky){if(r.y>.9)c=mix(c,ramp(k,L+.22),.7);if(r.y<.07&&night>.3)c=mix(c,vec3(.36,.56,.42),.45);}
 else if(k==5){if(r.y>.86)c=mix(c,vec3(.38,.45,.78)*(.55+L),.35);}else if(r.y>.925&&k!=7)c=mix(c,ramp(13+k,L+.06),.4*(1.-q)*fine);
 if((k==2||k==3)&&r.y>.79&&r.y<.925)c=mix(c,vec3(.12,.43,.38)*(.5+L)*mix(1.,.6,night),.5);

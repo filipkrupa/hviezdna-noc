@@ -24,7 +24,7 @@ export function createQuality({ engine, canvas }) {
 
   function apply() {
     const t = TIERS[tier];
-    engine.setQuality({ paintShort: t.paintShort, density, refineShort: t.refineShort });
+    engine.setQuality({ paintShort: t.paintShort, density, refineShort: recording && tier <= 1 ? Math.min(192, t.refineShort) : t.refineShort });
   }
   function change(newTier, newDensity, reason) {
     const tierChanged = newTier !== tier;
@@ -74,7 +74,9 @@ export function createQuality({ engine, canvas }) {
       if (on) {
         if (tier < 1) { tierBefore = tier; change(1, TIERS[1].density, 'record'); }
         else if (density < REC_FLOOR) change(tier, REC_FLOOR, 'record');
+        else apply();
       } else if (tierBefore >= 0) { const t = tierBefore; tierBefore = -1; change(t, TIERS[t].density, 'record'); }
+      else apply();
     },
     layout(cssW, cssH, dpr) { return canvasSize(cssW, cssH, dpr, tier); },
     set(t) { manual = true; tierBefore = -1; t = Math.max(0, Math.min(TOP, Math.round(+t) || 0)); change(t, TIERS[t].density, 'manual'); },

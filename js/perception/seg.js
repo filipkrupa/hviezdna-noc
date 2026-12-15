@@ -204,17 +204,20 @@ export function createSeg(opts = {}) {
     clearTimeout(respawnT); kill(); failures = 0; guardClose(null);
     return init();
   }
+  let frameMs = 33, lastTick = 0;                        // a phone that misses its frames gets half as many masks
   function tick(source, fi) {
     if (disposed || document.hidden || !fi) return;
     try {
       const now = performance.now();
+      if (lastTick && now - lastTick < 400) frameMs += (now - lastTick - frameMs) * 0.05;
+      lastTick = now;
       if (sizeOf(source)[0] && !sameSource(source, fi)) {
         gen++;
         const f = heuristic(source, fi);                 // instant masks for a new picture; the model follows
         if (f) { publish(f); lastHeur = now; lastStart = Math.min(lastStart, now - T.gap); }
       }
       if (state === 'ready' && worker) {
-        if (!inflight && !queue.length && now - lastStart >= Math.max(T.gap, 1.2 * lastMs)) { const j = capture(source, fi); if (j) send(j); }
+        if (!inflight && !queue.length && now - lastStart >= Math.max(frameMs > 38 ? 2 * T.gap : T.gap, 1.2 * lastMs)) { const j = capture(source, fi); if (j) send(j); }
       } else if (now - lastHeur >= T.heurGap) {
         const f = heuristic(source, fi);
         if (f) { lastHeur = now; publish(f); }

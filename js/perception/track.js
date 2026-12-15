@@ -18,6 +18,14 @@ const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const wrap = a => a - TAU * Math.round(a / TAU);
 
+/** Rough height of the sun in degrees from the clock and the time zone alone (no location permission); good to about 8 degrees. */
+export function sunHeight(date = new Date()) {
+  const y = date.getUTCFullYear(), jan = new Date(y, 0, 1).getTimezoneOffset(), jul = new Date(y, 6, 1).getTimezoneOffset();
+  const lat = (jan > jul ? 47 : jan < jul ? -34 : 15) * RAD, lon = -Math.max(jan, jul) / 4;        // summer time tells the hemisphere
+  const day = (date - Date.UTC(y, 0, 0)) / 864e5, dec = -23.44 * RAD * Math.cos(TAU * (day + 10) / 365.25);
+  const hour = date.getUTCHours() + date.getUTCMinutes() / 60 + lon / 15 - 12;
+  return Math.asin(Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(hour * 15 * RAD)) / RAD;
+}
 /** Back-camera direction in the world (x east, y north, z up) and world-up in device axes, from the W3C Z-X'-Y'' angles. */
 export function orientationVectors(alpha, beta, gamma, out = { f: [0, 0, 0], u: [0, 0, 0] }) {
   const X = beta * RAD, Y = gamma * RAD, Z = alpha * RAD;
@@ -319,7 +327,11 @@ export function createTracker(opts = {}) {
       lev = [lev[0] + (lo - lev[0]) * e, lev[1] + (hi - lev[1]) * e];
       findLights(view[1], ux, uy, dt);
       readSeg(seg);
-      const nn = 1 - smooth(DARK, BRIGHT, skyLuma(view, seg));
+      let nn = 1 - smooth(DARK, BRIGHT, skyLuma(view, seg));
+      // street lamps in haze make a night sky as bright as dusk: under an open sky the clock has the last word (live camera only)
+      if (source && source.srcObject && seg && skyShare > 0.06) {
+        const h = sunHeight(); nn = Math.max(nn, 1 - smooth(-10, -4, h)); if (h > 4) nn = Math.min(nn, 0.4);
+      }
       night = first ? nn : night + (nn - night) * Math.min(1, dt);
       const t = prev; prev = B; B = t; hasPrev = true; first = false; restart = false;
     }

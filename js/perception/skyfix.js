@@ -35,9 +35,10 @@ export function skyFix(cat, st) {
       const j = Y * W + X, b = j * 4;
       if (!CAN[lab[j]] || st[b + 3] > 12) continue;
       const r = st[b], g = st[b + 1], bl = st[b + 2];
-      if ((r * 77 + g * 151 + bl * 28) >> 8 < 150) continue;
-      if (Math.max(Math.abs(r - st[a]), Math.abs(g - st[a + 1]), Math.abs(bl - st[a + 2])) > 9) continue;
-      if (Math.max(Math.abs(r - mr), Math.abs(g - mg), Math.abs(bl - mb)) > 45) continue;
+      const dark = (r * 77 + g * 151 + bl * 28) >> 8 < 150;          // night or dusk: no texture at all, upper part only, tighter limits
+      if (dark && (st[b + 3] > 8 || Y > H * 0.62)) continue;
+      if (Math.max(Math.abs(r - st[a]), Math.abs(g - st[a + 1]), Math.abs(bl - st[a + 2])) > (dark ? 5 : 9)) continue;
+      if (Math.max(Math.abs(r - mr), Math.abs(g - mg), Math.abs(bl - mb)) > (dark ? 28 : 45)) continue;
       lab[j] = CAT.SKY; stack[n++] = j; fixed++;
       for (let k = 0; k < 12; k++) cat[((k >> 2) * N + j) * 4 + (k & 3)] = k === CAT.SKY ? 255 : 0;
     }
