@@ -20,7 +20,7 @@ export function createQuality({ engine, canvas }) {
   let tier = startTier(), density = TIERS[tier].density, avg = 33, now = 0;       // now = sum of the sampled frame times
   let slow = 0, fast = 0, changedAt = -SETTLE, saved = -1;
   let raisedAt = -Infinity, blockedUntil = 0, hold = HOLD;
-  let manual = false, recording = false, tierBefore = -1;
+  let long = 0, manual = false, recording = false, tierBefore = -1;
 
   function apply() {
     const t = TIERS[tier];
@@ -54,7 +54,9 @@ export function createQuality({ engine, canvas }) {
     get density() { return density; },
     get info() { return { tier, density, avg, manual, recording }; },
     sample(ms) {
-      if (!(ms > 0) || ms > IGNORE_MS) return;
+      if (!(ms > 0)) return;
+      // one long gap is a hiccup; several in a row mean the device really cannot keep up
+      if (ms > IGNORE_MS) { if (++long < 4) return; ms = IGNORE_MS; } else long = 0;
       now += ms; avg += (ms - avg) * ALPHA;
       if (manual || now - changedAt < SETTLE) return;
       slow = avg > SLOW_MS ? slow + ms : 0;
