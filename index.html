@@ -433,7 +433,7 @@ function render(dt){
 function loop(t){requestAnimationFrame(loop);const ms=t-last;if(document.hidden||ms<29||!gl||gl.isContextLost()||!rt)return;last=t;
   if(!render(Math.min(.1,ms/1000)))return;
   // automatická kvalita
-  if(ms<400){avg+=(ms-avg)*.06;settle++;if(settle>60&&!rec){if(avg>44&&tier>0){tierMax=tier-1;tier--;targets();settle=0;avg=33;}else if(avg<36){if(++good>240&&tier<tierMax){tier++;targets();settle=0;good=0;}}else good=0;}}}
+  if(ms<400){avg+=(ms-avg)*.06;settle++;if(settle>60&&!rec){if(avg>38&&tier>0){tierMax=tier-1;tier--;targets();settle=0;avg=33;}else if(avg<36){if(++good>240&&tier<tierMax){tier++;targets();settle=0;good=0;}}else good=0;}}}
 
 /* ───────── OVLÁDANIE ───────── */
 $('go').onclick=cam;$('flip').onclick=()=>{stopRec();facing=facing==='user'?'environment':'user';cam();};
